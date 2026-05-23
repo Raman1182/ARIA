@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: aria-db
+    restart: always
+    environment:
+      POSTGRES_USER: aria_user
+      POSTGRES_PASSWORD: aria_password
+      POSTGRES_DB: aria
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./aria-db-data:/var/lib/postgresql/data
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aria-backend
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: 3000
+      PGUSER: aria_user
+      PGHOST: db
+      PGPASSWORD: aria_password
+      PGDATABASE: aria
+      PGPORT: 5432
+    depends_on:
+      - db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  aria-db-data:

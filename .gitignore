@@ -1,0 +1,39 @@
+
+
+# Dependencies
+node_modules/
+backend/node_modules/
+extension/node_modules/
+
+# Build outputs
+dist/
+extension/dist/
+
+# Environment variables
+.env
+backend/.env
+extension/.env
+
+# Local database data
+aria-db-data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project-specific draft and reply files
+reply*.md
+aria.md
+design.md
+features.md
+goalinformal.md
+trial.md
+ARIA_PROJECT_OVERVIEW.md
+aria-verification.png
+
+# IDE files
+.vscode/
+.idea/
+
+# Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
